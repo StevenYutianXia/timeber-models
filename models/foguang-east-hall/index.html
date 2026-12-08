@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eeeae1"><link rel="icon" href="data:,"><title>佛光寺东大殿 · 可拆解木构模型</title><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header><div class="brand-mark">佛<br>光</div><div class="title"><div class="eyebrow">木构档案 <span>／ 〇一</span></div><h1>佛光寺东大殿</h1></div><div class="header-meta"><span>山西 · 五台</span><span>唐 · 大中十一年</span><b>857</b></div><div class="header-actions"><button id="evidence-btn">形制依据</button><button id="capture-btn">保存图片</button><button id="reset-btn" class="primary">全部归位 ↺</button></div></header>
+<main>
+<aside id="sidebar"><div class="side-intro"><span class="small-caps">THE ANATOMY OF TIMBER</span><h2>一榫一卯，见大唐。</h2><p>从一片屋瓦，到整座殿堂。<br>点选构件，亲手拆解千年木构。</p></div>
+<div class="section-label"><span>建筑层次</span><button id="show-all">全部显示</button></div><div id="layers" aria-label="建筑层次"></div>
+<div class="search-wrap"><label for="search">寻找一件构件</label><div class="search-input"><span>⌕</span><input id="search" placeholder="如：昂、叉手、檐柱、瓦…" autocomplete="off"></div><div id="search-results" hidden></div></div>
+<div class="side-facts"><div><b>七间</b><span>面阔 34.02 米</span></div><div><b>四间</b><span>进深 17.64 米</span></div><div><b id="count">—</b><span>可独立移动的构件</span></div></div>
+<div class="side-footer"><span class="status-dot"></span> 解释性建筑复原 <button id="about-btn" aria-label="查看复原说明">ⓘ</button><p>按测绘理想尺寸组织柱网<br>细部几何与榫卯为参数化近似</p></div></aside>
+<section id="stage" aria-label="可交互的佛光寺三维模型"><div id="canvas-host"></div>
+<div class="scene-heading"><span class="small-caps">FOGUANG TEMPLE · EAST HALL</span><div><span id="view-label">西南 · 全殿</span><span class="subtle-rule"></span><span id="mode-label">合拢观览</span></div></div>
+<div class="view-tools" role="group" aria-label="观察视角"><button data-view="hero" class="active">全殿</button><button data-view="front">正立面</button><button data-view="south">南侧</button><button data-view="north">北侧</button><button data-view="top">柱网</button><button data-view="frame">梁架</button><button data-view="bracket">斗栱</button><button data-view="roof">瓦作</button><button data-view="plaque">匾额</button><button data-view="interior">室内</button></div>
+<div class="display-tools"><label><input id="doors" type="checkbox"> 开门</label><label><input id="section" type="checkbox"> 半剖</label><select id="material-mode" aria-label="材质显示"><option value="material">原材质</option><option value="layers">分层配色</option><option value="clay">素模</option><option value="wire">线框</option></select><button id="full-btn" aria-label="全屏">⛶</button></div>
+<div id="inspector" hidden><div class="inspector-top"><span class="small-caps">SELECTED COMPONENT</span><button id="close-inspector" aria-label="取消选择">×</button></div><h3 id="part-name"></h3><div id="part-tag"></div><p id="part-description"></p><div class="part-dims" id="part-dims"></div><p id="part-support"></p><div class="action-grid"><button id="focus-part">聚焦构件</button><button id="solo-part">只看本组</button><button id="hide-part">隐藏此件</button><button id="reset-part">构件归位</button></div><label class="scope-label">移动范围<select id="move-scope"><option value="part">单个构件</option><option value="assembly">所属构件组</option><option value="layer">整个建筑层</option></select></label><div class="transform-row"><button id="move-btn" class="active">移动</button><button id="rotate-btn">旋转</button><span>拖动彩色轴</span></div><div class="xyz"><label>X<input id="move-x" type="number" step="0.1" value="0"></label><label>Y<input id="move-y" type="number" step="0.1" value="0"></label><label>Z<input id="move-z" type="number" step="0.1" value="0"></label><small>偏移 · 米</small></div><div class="assembly-spread"><div><label for="detail-explode">本组细拆</label><output id="detail-output">0%</output></div><input id="detail-explode" type="range" min="0" max="100" value="0"></div><p class="part-evidence" id="part-evidence"></p></div>
+<div id="return-wrap" hidden><button id="return-btn">← 返回全殿</button></div>
+<div class="bottom-dock">
+  <div class="scope-row">
+    <label for="study-scope">拆解范围</label>
+    <select id="study-scope"><option value="">全殿</option></select>
+    <span id="study-types" hidden><select id="study-type" aria-label="筛选当前构造层"></select></span>
+    <small id="study-count"></small>
+  </div>
+  <div class="disassembly-controls">
+    <div class="axis-control">
+      <div class="axis-heading"><label id="operation-label" for="explode">构造分层</label><output id="explode-output" for="explode">0<span>%</span></output></div>
+      <input id="explode" type="range" min="0" max="100" value="0">
+    </div>
+    <div class="axis-control" id="scatter-row">
+      <div class="axis-heading"><label for="scatter">同层散开</label><output id="scatter-output" for="scatter">0%</output></div>
+      <input id="scatter" type="range" min="0" max="100" value="0">
+    </div>
+    <button id="animate-explode" aria-label="自动拆解" title="自动拆解">▷</button>
+  </div>
+  <span id="explode-hint">构造分层拉开上下层，同层散开拉开平面内的邻件</span>
+</div>
+<div class="scene-footer"><span>拖动旋转 · 滚轮缩放 · 右键平移 · 点选构件</span><span id="render-stats"></span></div><div class="compass"><span>东</span><i></i><b>西 · 正面</b></div>
+<div id="loading"><span class="loading-seal">佛光</span><p>正在构筑唐代木构…</p></div><div id="toast" role="status" aria-live="polite"></div>
+</section></main>
+<dialog id="evidence"><div class="dialog-head"><span class="small-caps">NOTES ON RECONSTRUCTION</span><button id="close-evidence" aria-label="关闭说明">×</button></div><h2>形制有据，细部有界。</h2><p>这是一件可拆解的建筑研究模型。柱网采用后期测绘研究的理想模数，梁架、铺作与屋面依据公开测绘和梁思成的现场记录组织。模型不是文物数字扫描，也不用于修缮施工或结构计算。</p><div class="evidence-grid"><div><h3>可核对的主要形制</h3><p>七间四间、22根外柱与14根内柱；单檐四阿顶；柱头七铺作、补间五铺作；脊下叉手；单层圆椽；前五间板门与梢间直棂窗。瓦陇使用仰覆相合的板瓦。</p></div><div><h3>解释性近似</h3><p>各处斗栱差异、榫眼与榫头、木构变形、屋面曲线、材料色泽及脊饰雕刻采用参数化简化。拆解方向为观看需要设置，未模拟重力和实际拆卸工序。新增三维彩塑与扇面墙；人物神态、衣纹和装饰为解释性塑造，未逐件扫描复制现存文物。屋面瓦泥和佛坛台身按区域分件，展开方向与格架接头采用模型观察方案。匾额六字沿原照描边，保留原笔形、残漆、板缝及雕框纹样。字层的厚度用于拆解展示。</p></div></div><h3>参考资料</h3><ol><li><a href="https://m.thepaper.cn/baijiahao_13478440" target="_blank" rel="noopener">梁思成《记五台山佛光寺建筑》·《建筑史学刊》重刊</a></li><li><a href="https://www.dpm.org.cn/Uploads/pdf/5075/T00028_00.pdf" target="_blank" rel="noopener">张荣、刘畅、臧春豫：佛光寺东大殿的模数设计方法</a></li><li><a href="https://www.sohu.com/a/500196618_121124387" target="_blank" rel="noopener">东大殿测绘研究：平面与剖面的理想尺寸</a></li><li><a href="https://www.mdpi.com/2673-4117/7/5/200" target="_blank" rel="noopener">东大殿木构研究 · 平面与柱网结构</a></li><li><a href="https://wenhui.whb.cn/zhuzhan/bihui/20231006/540322.html" target="_blank" rel="noopener">2023年文汇实景 · 竖匾、门窗与檐下颜色</a></li><li><a href="https://www.chinadailyhk.com/hk/article/613867" target="_blank" rel="noopener">2025年 China Daily 摄影 · 建筑与室内彩塑</a></li><li>匾额摄影 Patrick20242023，2024-05-30。原照经透视校正、描边、底板补绘并制成三维分件。<a href="https://commons.wikimedia.org/wiki/File:佛光寺东大殿佛光真容禅寺匾额.jpg" target="_blank" rel="noopener">原始照片</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">衍生匾额采用 CC BY-SA 4.0</a></li></ol><div class="export-actions"><button id="save-layout">保存拆解方案</button><button id="load-layout">载入方案</button><button id="export-glb" class="primary">导出独立构件模型 GLB</button></div><input type="file" id="layout-file" accept="application/json,.json" hidden><p class="fine-note">GLB 导出完整合拢模型；保留各构件名称与层次信息。拆解方案单独保存为可再载入的文件。</p></dialog>
+<script src="assets/vendor/three.min.js"></script><script src="assets/vendor/OrbitControls.js"></script><script src="assets/vendor/TransformControls.js"></script><script src="assets/vendor/GLTFExporter.js"></script><script src="assets/model-contract.js"></script><script src="assets/kernel.js"></script><script src="assets/base.js"></script><script src="assets/timber.js"></script><script src="assets/roof.js"></script><script src="assets/plaque-photo-data.js"></script><script src="assets/plaque.js"></script><script src="assets/interior.js"></script><script src="assets/timber-detail.js"></script><script src="assets/detail-modes.js"></script><script src="assets/study-view.js"></script><script src="assets/legacy-layout.js"></script><script src="assets/app.js"></script></body></html>

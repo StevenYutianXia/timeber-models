@@ -1,0 +1,62 @@
+/* Shared support datums and semantic placements, then geometry emission. */
+(function(){window.buildShuijingStructure=function(R,P=window.PAGODA_PLAN){
+const T=THREE, interfaces=[],columns=[],B=P.baseY;
+const add=(id,name,cat,g,pos,mat='wood',rot=[0,0,0],extra={})=>R.part({semanticId:id,name,category:cat,level:cat==='base'?0:['columns','walls','stage'].includes(cat)?1:2,geometry:g,position:pos,material:mat,rotation:rot,description:'依实物照片作解释性建模；尺寸、木构截面及纹饰为推定。可独立移动、隐藏与复位。',...extra});
+const box=(id,n,c,w,h,d,x,y,z,m='wood',extra={})=>add(id,n,c,R.box(w,h,d,Math.min(.018,h*.12)),[x,y,z],m,[0,0,0],extra);
+const beam=(id,n,a,b,w=.22,d=.24,m='wood',cat='beams')=>{const p=R.beam(n,cat,2,a,b,w,d,m);p.semanticId=id;p.module=id.split('.')[0];return p;};
+const support=(a,b)=>{interfaces.push({lower:a.semanticId,upper:b.semanticId});b.supportedBy.push(a.semanticId);};
+// Stepped podium, masonry skins, individually jointed deck. No staircase across performance facade.
+const base=box('base.core','台基·砖石台体','base',15.6,1.16,16.5,0,.58,0,'stone');
+const cap=box('base.cap','台基·压顶石','base',15.9,.24,16.8,0,1.28,0,'stone');support(base,cap);
+for(let row=0;row<3;row++)for(let i=0;i<19;i++)for(const s of [-1,1])box(`base.face.${s}.${row}.${i}`,'台基·石砌面','base',.81,.35,.07,-7.38+i*.82,.20+row*.37,s*8.27,'stone');
+for(let i=0;i<20;i++)for(let j=0;j<21;j++)box(`base.paving.${i}.${j}`,'台面·独立方砖','base',.76,.055,.76,-7.41+i*.78,1.4275,-7.8+j*.78,'stone');
+for(let i=0;i<7;i++)box(`base.steps.${i}`,'东入口·踏步'+(i+1),'base',4.0,.2*(i+1),.4,0,.1*(i+1),-11.0+i*.4,'stone');
+for(const s of [-1,1])beam(`base.stair.edge.${s}`,'东踏道·垂带石',[s*2.2,.15,-11.2],[s*2.2,1.42,-8.35],.32,.38,'stone','base');
+function railing(id,a,b){const av=new T.Vector3(...a),bv=new T.Vector3(...b),L=av.distanceTo(bv),n=Math.ceil(L/1.55);for(let i=0;i<=n;i++){const p=av.clone().lerp(bv,i/n);box(`${id}.post.${i}`,'石栏·望柱','base',.23,1.02,.23,p.x,1.91,p.z,'stone');box(`${id}.head.${i}`,'石栏·柱帽','base',.32,.12,.32,p.x,2.48,p.z,'stone');}for(let i=0;i<n;i++){const a0=av.clone().lerp(bv,(i+.08)/n),b0=av.clone().lerp(bv,(i+.92)/n);for(const y of [1.56,2.14]){a0.y=y;b0.y=y;beam(`${id}.rail.${i}.${y}`,'石栏·横栏',a0.toArray(),b0.toArray(),.15,.13,'stone','base');}for(let k=1;k<4;k++){const p=a0.clone().lerp(b0,k/4);box(`${id}.baluster.${i}.${k}`,'石栏·栏板直棂','base',.09,.43,.10,p.x,1.86,p.z,'stone');}}}
+railing('base.west',[-7.7,0,8.05],[7.7,0,8.05]);for(const s of [-1,1])railing(`base.side.${s}`,[s*7.7,0,-8.05],[s*7.7,0,8.05]);for(const s of [-1,1])railing(`base.east.${s}`,[s*2.5,0,-8.05],[s*7.7,0,-8.05]);
+// Colonnade: 12 stage posts, distinct backstage perimeter, upper frame.
+const placements=[];P.structure.stageX.forEach((x,i)=>[1.1,7.1].forEach((z,j)=>placements.push({id:`stage.column.${i}.${j}`,x,z,top:6.05,name:'西前台'})));for(const x of [-6.4,6.4])for(const z of [3.1,5.1])placements.push({id:`stage.side.${x}.${z}`,x,z,top:6.05,name:'西前台'});
+P.structure.backX.forEach((x,i)=>[-7.1,.5].forEach((z,j)=>placements.push({id:`back.column.${i}.${j}`,x,z,top:6.05,name:'东后台'})));for(const x of [-6.4,6.4])placements.push({id:`back.side.${x}`,x,z:-3.5,top:6.05,name:'东后台'});
+for(const c of placements){const foot=add(c.id+'.foot',c.name+'·覆盆柱础','base',R.cylinder(.34,.48,.22,24),[c.x,1.565,c.z],'stone');const collar=add(c.id+'.collar',c.name+'·础顶','base',R.cylinder(.30,.34,.005,24),[c.x,1.6775,c.z],'stone');support(foot,collar);const p=add(c.id,c.name+'·圆木柱','columns',R.cylinder(.23,.28,c.top-1.68,24),[c.x,(c.top+1.68)/2,c.z],'redWood',[0,0,0],{module:c.id.startsWith('stage')?'stage':'back'});p.quaternion.identity();support(collar,p);columns.push(p);}
+const gong=l=>R.extrude([[-l/2,.09],[l/2,.09],[l/2,.01],[l*.38,-.06],[l*.23,-.14],[-l*.23,-.14],[-l*.38,-.06],[-l/2,.01]],.18,.008);
+function bracket(id,x,z,y,ang=0){const loc=(a,b,c)=>[x+a*Math.cos(ang)+c*Math.sin(ang),y+b,z-a*Math.sin(ang)+c*Math.cos(ang)],q=(s,g,p,m='paintGreen',rot=0)=>add(id+'.'+s,'斗栱·'+s,'brackets',g,loc(...p),m,[0,ang+rot,0]);q('坐斗',R.box(.48,.19,.46,.018),[0,.095,0],'paintBlue');for(let k=0;k<3;k++){q('翘'+k,gong(1.0+k*.28),[0,.26+k*.19,.15+k*.12],'paintGreen',Math.PI/2);q('拱'+k,gong(.92+k*.36),[0,.26+k*.19,.35+k*.16],k%2?'paintBlue':'paintGreen');for(const s of [-1,1])q('散斗'+k+s,R.box(.19,.12,.20,.009),[s*(.3+k*.15),.4+k*.19,.35+k*.16],'ochreTile');}}
+for(const c of placements){const angle=c.z<-6?Math.PI:c.z>6?0:c.x>0?Math.PI/2:-Math.PI/2;bracket(c.id+'.bracket',c.x,c.z,6.05,angle);}
+for(const z of [7.1,1.1,-7.1,.5])for(let i=0;i<3;i++){const x=P.structure.stageX[i],x2=P.structure.stageX[i+1];box(`tie.${z}.${i}`,'檐枋·通长额枋','beams',x2-x,.38,.34,(x+x2)/2,5.85,z,'redWood');box(`tie.paint.${z}.${i}`,'额枋·彩绘面板','ornament',x2-x-.2,.23,.035,(x+x2)/2,5.85,z+(z<0?-.19:.19),'paintBlue');bracket(`midbracket.${z}.${i}`,(x+x2)/2,z,6.05,z<0?Math.PI:0);}
+for(const x of [-6.4,6.4])for(const [a,b] of [[1.1,3.1],[3.1,5.1],[5.1,7.1],[-7.1,-3.5],[-3.5,.5]])beam(`sidetie.${x}.${a}`,'侧檐·额枋',[x,5.87,a],[x,5.87,b],.35,.36,'redWood');
+// Main roof-bearing beams. Upper frame bears on backstage beams, not on a floating roof.
+for(const x of [-4.5,-2.7,2.7,4.5]){
+ const b=beam(`stage.frame.${x}`,'前台·进深大梁',[x,6.38,.6],[x,6.38,8.4],.36,.48,'darkWood');
+ for(const [dz,roofY] of [[-.8,9.16982],[.8,9.16982],[-2.2,7.95],[2.2,7.95],[-3.65,7.29506],[3.65,7.29506]]){const top=roofY-.57,bot=6.62;if(top>bot)box(`stage.strut.${x}.${dz}`,'前台·承檩瓜柱','beams',.21,top-bot,.25,x,(bot+top)/2,4.5+dz,'wood',{supportedBy:[b.semanticId]});}
+ beam(`back.frame.${x}`,'后台·贯通承楼梁',[x,6.55,-7.1],[x,6.55,.5],.42,.52,'darkWood');
+}
+for(const x of [-4.6,4.6])for(const z of [-6.2,-2.2]){const p=box(`back.upper.post.${x}.${z}`,'后台·上层承重柱','columns',.36,2.3,.36,x,7.95,z,'redWood');bracket(p.semanticId+'.bracket',x,z,9.1,z<-4?Math.PI:0);}
+for(const z of [-6.2,-2.2])box(`back.upper.tie.${z}`,'后台·上层通枋','beams',9.55,.35,.4,0,8.96,z,'redWood');for(const x of [-4.6,4.6])box(`back.upper.side.${x}`,'后台·上层侧枋','beams',.4,.35,4.4,x,8.96,-4.2,'redWood');
+for(const x of [-4.2,-2.7,2.7,4.2]){
+ beam(`back.upper.frame.${x}`,'后台·上架通梁',[x,9.24,-7.3],[x,9.24,-1.1],.3,.38,'darkWood');
+ for(const [dz,roofY] of [[0,12.3],[-1.65,10.9],[1.65,10.9],[-3.1,10.12603],[3.1,10.12603]]){const bot=9.43,top=roofY-.57;if(top>bot)box(`back.upper.strut.${x}.${dz}`,'后台·上架短柱','beams',.24,top-bot,.26,x,(bot+top)/2,-4.2+dz,'wood');}
+ beam(`back.upper.flat.${x}`,'后台·平梁',[x,10.55,-5.85],[x,10.55,-2.55],.25,.32,'wood');
+}
+// True circular apertures in the ochre shell. Frames and diamond grilles remain separate parts.
+function apertureGeometry(w,h,r){const s=new T.Shape();s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2);s.lineTo(-w/2,h/2);s.closePath();const hole=new T.Path();hole.moveTo(r,0);for(let i=1;i<64;i++){const a=-i*Math.PI/32;hole.lineTo(r*Math.cos(a),r*Math.sin(a));}hole.closePath();s.holes.push(hole);const g=new T.ExtrudeGeometry(s,{depth:.30,bevelEnabled:false,curveSegments:40});g.translate(0,0,-.15);return g;}
+function roundWindow(id,x,y,z,angle,w=4.2,h=3.6){add(id+'.wall','后台·圆窗开孔墙','walls',apertureGeometry(w,h,.88),[x,y,z],'plaster',[0,angle,0]);const loc=(u,v,dep)=>[x+u*Math.cos(angle)+dep*Math.sin(angle),y+v,z-u*Math.sin(angle)+dep*Math.cos(angle)];add(id+'.ring','圆窗·砖券窗圈','walls',new T.TorusGeometry(.97,.09,8,48),loc(0,0,.04),'brick',[0,angle,0]);for(const dir of [-1,1])for(let i=-4;i<=4;i++){const off=i*.21,a=[],limit=Math.sqrt(.78*.78-off*off);if(!Number.isFinite(limit))continue;const k=Math.SQRT1_2;a.push(loc((-limit+off)*k,(dir*-limit-dir*off)*k,0));a.push(loc((limit+off)*k,(dir*limit-dir*off)*k,0));beam(id+'.lattice.'+dir+'.'+i,'圆窗·菱格棂',...a,.028,.035,'darkWood','walls');}}
+for(const s of [-1,1]){roundWindow(`back.east.window.${s}`,s*4.45,3.95,-6.88,Math.PI,4.0,3.85);box(`back.east.dado.${s}`,'东立面·灰砖墙裙','walls',4,.68,.32,s*4.45,1.80,-6.88,'brick');roundWindow(`back.side.window.${s}`,s*5.85,3.95,-3.8,s*Math.PI/2,6.2,3.85);box(`back.side.dado.${s}`,'后台·侧墙砖裙','walls',.32,.68,6.2,s*5.85,1.80,-3.8,'brick');}
+// Central east entrance has an actual round-headed opening.
+const sh=new T.Shape();sh.moveTo(-2.45,-2.08);sh.lineTo(-1.16,-2.08);sh.lineTo(-1.16,.35);for(let i=1;i<=40;i++){const a=Math.PI*(1-i/40);sh.lineTo(1.16*Math.cos(a),.35+1.16*Math.sin(a));}sh.lineTo(1.16,-2.08);sh.lineTo(2.45,-2.08);sh.lineTo(2.45,2.08);sh.lineTo(-2.45,2.08);sh.closePath();const eg=new T.ExtrudeGeometry(sh,{depth:.30,bevelEnabled:false,curveSegments:32});eg.translate(0,0,-.15);add('back.east.arch','东入口·拱门墙体','walls',eg,[0,3.65,-6.88],'plaster');
+for(const s of [-1,1])box(`east.door.${s}`,'东入口·门扇','walls',1.05,2.45,.12,s*.65,2.7,-6.80,'redWood');
+// Upper dark wooden enclosure, pierced by slats; no full opaque block below the upper eave.
+for(const z of [-6.25,-2.15]){box(`upper.enclosure.${z}`,'后台·上层裙板','walls',9.0,.46,.12,0,8.27,z,'darkWood');for(let i=0;i<36;i++)box(`upper.slats.${z}.${i}`,'后台·上层直棂','walls',.055,.55,.09,-4.35+i*.25,8.72,z,'redWood');}
+for(const x of [-4.6,4.6])box(`upper.side.panel.${x}`,'后台·上层侧板','walls',.12,.95,4.1,x,8.49,-4.2,'darkWood');
+// Stage deck, back screen and the two side doors. Central curtain is a closed folded shell.
+for(let i=0;i<40;i++)box(`stage.deck.${i}`,'前台·独立木台板','stage',12.6,.065,.143,0,1.495,1.28+i*.145,'wood');
+for(const s of [-1,1]){const x=s*4.65;box(`stage.screen.${s}`,'前台·后台隔屏','walls',3.85,3.95,.16,x,3.49,1.03,'redWood');for(let leaf=0;leaf<3;leaf++){const xx=x+(leaf-1)*1.12;box(`stage.door.${s}.${leaf}`,'后台·门芯板','walls',.91,2.65,.09,xx,2.95,1.16,'darkWood');for(const sy of [-1,1])box(`stage.door.rail.${s}.${leaf}.${sy}`,'后台·门抹头','walls',.97,.08,.13,xx,2.95+sy*1.24,1.23,'redWood');for(const sx of [-1,1])box(`stage.door.stile.${s}.${leaf}.${sx}`,'后台·门边梃','walls',.08,2.65,.13,xx+sx*.46,2.95,1.23,'redWood');box(`stage.painting.${s}.${leaf}`,'后台·上部彩绘画心（概括）','ornament',.99,.56,.04,xx,5.14,1.14,'ivory');}}
+box('stage.curtain.lintel','帷幕·承挂横枋','beams',5.5,.24,.28,0,5.17,1.03,'redWood');
+const pts=[],faces=[],N=96;for(let k=0;k<2;k++)for(let j=0;j<2;j++)for(let i=0;i<=N;i++){const x=-2.45+4.9*i/N;pts.push([x,j?4.93:1.55,1.08+.05*Math.cos(i/N*16*Math.PI)+k*.035]);}const S=N+1;for(let k=0;k<2;k++)for(let i=0;i<N;i++){const a=k*2*S+i,b=a+1,c=a+S,d=c+1;faces.push(k?[a,c,d,b]:[a,b,d,c]);}for(let i=0;i<N;i++){faces.push([i,2*S+i,2*S+i+1,i+1]);faces.push([S+i,S+i+1,3*S+i+1,3*S+i]);}faces.push([0,S,3*S,2*S],[N,2*S+N,3*S+N,S+N]);add('stage.curtain','前台·起伏帷幕','stage',R.mesh(pts,faces,'thick folded curtain'),[0,0,0],'paintGreen');
+for(const s of [-1,1]){const profile=[[0,0],[s*.25,.15],[s*.55,-.2],[s*.7,-1.2],[s*.35,-1.9],[s*.1,-1.55]];add(`stage.drape.${s}`,'前台·帷幕帘边','stage',R.extrude(profile,.08,.008),[s*2.3,5.0,1.28],'paintBlue');}
+// Lotus pendant columns, pierced hanging flower panels and scroll-shaped kneebraces.
+const leaf=R.extrude([[0,.15],[.11,.08],[.16,-.08],[.08,-.22],[0,-.28],[-.08,-.22],[-.16,-.08],[-.11,.08]],.06,.004);
+for(let i=0;i<6;i++){const x=[-5.35,-3.7,-1.5,1.5,3.7,5.35][i];add(`ornament.pendant.${i}`,'前台·垂莲柱','ornament',R.cylinder(.10,.13,.65,12),[x,5.63,7.3],'paintGreen');add(`ornament.lotus.core.${i}`,'垂莲·莲心','ornament',R.cylinder(.15,.05,.22,16),[x,5.21,7.3],'ochreTile');for(let k=0;k<8;k++){const a=k*Math.PI/4;add(`ornament.lotus.petal.${i}.${k}`,'垂莲·莲瓣','ornament',leaf,[x+.12*Math.sin(a),5.28,7.3+.12*Math.cos(a)],'gilt',[0,a,0]);}}
+const braceProfile=[[0,0],[2.0,0],[1.85,-.16],[1.58,-.25],[1.32,-.52],[1.08,-.60],[.88,-.52],[.69,-.82],[.36,-.86],[.16,-.69],[0,-.72]];
+for(const x of [-6.4,-2.7,2.7,6.4])for(const s of [-1,1]){if(x===-6.4&&s<0||x===6.4&&s>0)continue;const g=R.extrude(braceProfile.map(p=>[s*p[0],p[1]]),.14,.012);const id=`ornament.brace.${x}.${s}`;add(id,'前檐·雕花雀替（卷草概括）','ornament',g,[x,5.65,7.17],'wood');for(let k=0;k<3;k++){const a=[];for(let j=0;j<35;j++){const t=j/34*1.8*Math.PI,r=.16*(1-j/40);a.push([x+s*(.4+k*.5+r*Math.cos(t)),5.4-.12*k+r*Math.sin(t),7.265]);}add(id+'.scroll.'+k,'飞罩·卷草浮雕','ornament',R.tube(a,.025,6),[0,0,0],k%2?'paintBlue':'gilt');}}
+for(let bay=0;bay<3;bay++){const a=P.structure.stageX[bay],b=P.structure.stageX[bay+1];box(`ornament.band.${bay}`,'前檐·彩画绦环板','ornament',b-a-.1,.40,.13,(a+b)/2,6.57,7.38,'paintBlue');for(let k=0;k<12;k++){const xx=a+.22+(b-a-.44)*k/11;add(`ornament.flower.${bay}.${k}`,'前檐·透雕花叶','ornament',leaf,[xx,6.59,7.49],'gilt',[0,0,k%2?Math.PI/2:-Math.PI/2]);}for(const yy of [6.30,6.84])box(`ornament.band.edge.${bay}.${yy}`,'前檐·彩画边框','ornament',b-a,.07,.18,(a+b)/2,yy,7.39,'redWood');}
+return {columns:columns.length,stageColumns:12,interfaces,assumptions:'主体比例、梁架、彩画和飞罩概括；无藻井、无佛像，未作真实卯口。'};
+};})();

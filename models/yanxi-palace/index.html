@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- impeccable-disable cream-palette: This portable viewer preserves the existing project model-workbench palette; the task is an architectural model, not a visual rebrand. -->
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>故宫延禧宫 · 营造解构</title><link rel="icon" href="data:,"><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header><a class="brand" href="#" aria-label="故宫延禧宫"><span class="seal">延</span><div>营造解构 <small>ARCHITECTURAL ANATOMY</small></div></a><div class="top-meta">北京 · 故宫 <span>故宫延禧宫 / 灵沼轩</span></div><button id="about" class="quiet">模型说明</button></header>
+<main>
+<section id="stage" aria-label="故宫延禧宫交互三维视图">
+  <div class="hero"><h1>故宫延禧宫<span>现存灵沼轩</span></h1><p>石、铁与瓷砖之间，观看未完成的水殿。</p></div>
+  <div id="loading"><span class="loading-ring"></span><strong>正在载入石构与金属亭架</strong><small>每一件，都可以拆开看。</small></div>
+  <div id="canvas-wrap"></div>
+  <div class="level-nav" aria-label="构造分组"><span>分组</span><div id="level-buttons"></div></div>
+  <div class="view-tools"><button data-camera="hero" title="恢复完整视角"><span>全景</span></button><button data-camera="front" title="正面观察"><span>正面</span></button><button data-camera="top" title="观察主体与四角亭"><span>俯视</span></button><button data-camera="detail" title="近看金属亭架"><span>亭架</span></button><button id="auto-rotate" title="自动旋转"><span>环绕</span></button></div>
+  <div class="stage-caption"><i></i><span id="view-caption">现存灵沼轩 · 石砌基座 · 金属亭架</span></div>
+  <div class="compass"><span>建筑正面 · 南</span><small>米制 / Y 向上</small></div>
+  <div id="hover-name"></div>
+  <div class="bottom-controls">
+    <div class="explode-head"><div><strong>拆开，理解结构</strong></div><button id="reset-all">全部复位</button></div>
+    <div class="slider-row"><label for="explode">构造展开</label><input id="explode" type="range" min="0" max="100" value="0"><output id="explode-value">0%</output></div>
+    <div class="slider-row"><label for="spread">构件散开</label><input id="spread" type="range" min="0" max="100" value="0"><output id="spread-value">0%</output></div>
+    <div class="mouse-help"><span>拖动 旋转</span><span>滚轮 缩放</span><span>右键 平移</span><span>点选构件后拖动彩色轴</span></div>
+  </div>
+</section>
+<aside>
+  <div class="panel-heading"><div><h2>走进故宫延禧宫</h2></div><span class="live-dot">3D</span></div>
+  <div class="mode-grid" role="group" aria-label="观察模式"><button data-mode="whole" class="active">完整建筑</button><button data-mode="structure">金属骨架</button><button data-mode="section">剖面观察</button><button data-mode="exploded">构造拆解</button></div>
+  <button id="roof-detail" class="roof-detail" title="展开金属支承及存留顶面，点选单件观察">亭架逐件拆解 <span>金属柱 · 工字梁 · 檐架 · 顶面</span></button>
+  <div class="interior-actions"><button data-camera="interior">走入遗构</button><button data-camera="rear">北面</button></div><div class="interior-cameras"><button data-camera="side">侧面</button><button data-camera="caisson">仰看梁架</button></div><div class="interior-cameras"><button data-camera="gate">宫门近看</button><button data-camera="plaque">石匾近看</button></div>
+  <div class="stats"><div><strong>一主楼 · 四角亭</strong><span>石砌围护 · 金属构架</span></div><div><strong id="part-count">—</strong><span>独立可动构件</span></div></div>
+  <div class="section-title"><h3>构件图层</h3><button id="show-all" class="text-button">显示全部</button></div>
+  <div id="layers"></div>
+  <section id="selection" class="selection"><h3 id="selected-name">点选任意构件</h3><p id="selected-description">选中石块、金属梁、瓷砖或栏杆，沿彩色坐标轴拖动，就能把它从建筑中取出。</p><div id="selected-controls" hidden><div class="part-meta" id="selected-meta"></div><div class="tool-toggle"><button id="move-tool" class="active">移动 W</button><button id="rotate-tool">旋转 R</button></div><div class="xyz"><label>X<input id="offset-x" type="number" step=".1" value="0" aria-label="X方向移动米数"></label><label>Y<input id="offset-y" type="number" step=".1" value="0" aria-label="Y方向移动米数"></label><label>Z<input id="offset-z" type="number" step=".1" value="0" aria-label="Z方向移动米数"></label></div><div class="selection-actions"><button id="focus-part">聚焦</button><button id="hide-part">隐藏</button><button id="reset-part">复位</button></div></div></section>
+  <details id="catalog"><summary>查找构件 <span id="catalog-total"></span></summary><input id="search" aria-label="查找构件" type="search" placeholder="搜索名称，如：石柱、工字梁、瓷砖"><div id="search-results"></div><small id="search-note"></small></details>
+  <div class="render-options"><label>观察材质<select id="material-mode"><option value="natural">自然材质</option><option value="categories">构件分类色</option><option value="clay">白模</option><option value="wire">线框</option></select></label><label>光照<select id="lighting"><option value="studio">柔和日光</option><option value="interior">室内补光</option><option value="raking">侧光检视</option><option value="flat">无阴影检视</option></select></label></div>
+  <div class="export-row"><button id="export-png">保存视图</button><button id="export-glb">导出模型</button></div><button id="save-layout" class="text-button save-layout">保存拆解布局</button><button id="load-layout" class="text-button save-layout">载入布局</button><input type="file" id="layout-file" accept=".json" hidden>
+  <p class="model-note">现状石匾留白，未补刻历史题名。<br>文献与图像支持的解释性模型 · 细部含推定。</p>
+</aside>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="about-dialog"><button id="close-dialog" aria-label="关闭">×</button><h2>故宫延禧宫 · 营造解构</h2>
+<p>本模型表现故宫延禧宫内现存的灵沼轩遗构及南侧宫门。以石砌围护、金属梁柱、中央亭与四角亭、内壁瓷砖和干池为观察对象，不将清代已焚正殿与未完成水殿混为一座建筑。</p>
+<p id="evidence-note">根据故宫公开研究资料和图像制作的解释性模型。尺寸、隐蔽构造与缺少测绘的装饰细节属于建模推定。</p>
+<h3>操作</h3><p>拖动旋转视角，滚轮缩放，右键平移。点选构件后拖动彩色轴；W / R 切换移动和旋转，F 聚焦，Esc 取消，Delete 隐藏。X / Y / Z 输入相对装配位置的位移（米）。左侧分组是构造系统。</p>
+<p>“构造展开”分开石砌、梁柱与亭架；“构件散开”拉开同组邻件。连续饰面中的观察分区属于数字分件；数字拆解没有施加真实铆接、碰撞或受力约束。存留屋面与缺失部分以资料说明为准。</p>
+<h3>保存与导出</h3><p>拆解布局保存为 JSON，载入时核对模型版本与构件身份。GLB 始终导出完整原始装配，保留各构件的独立节点与依据信息；当前展开、显隐和编辑不影响完整模型。“保存视图”导出当前画面。坐标采用米制：+Z 为南，+X 为东，+Y 向上。</p>
+<h3>匾额核对</h3><p>宫门现状照片未见悬匾，故未补挂历史题匾。主楼保留未及刻字的留白石匾与简化六龙装饰；留白属于记录中的现状，不是文字加载失败。已焚正殿的“慎赞徽音”与文献记载的“灵沼轩”题名均未补刻到现状石匾。</p><h3>资料与范围</h3><p>建筑身份、形制与尺寸依据及来源链接见本目录 README.md。当前模型的材料为程序化材质；未以系统字体替代实物书法，也未凭历史记载补挂现状照片中未见的题匾。瓷砖、石雕和铆接细部以可见类型为依据，未逐件扫描原物。历史记载的“灵沼轩”题匾不代表现状仍悬挂该匾。本模型用于学习与展示，不等同于原物扫描、测绘或修缮依据。</p><ul id="source-list"></ul></dialog>
+<script src="assets/vendor/three.min.js"></script><script src="assets/vendor/OrbitControls.js"></script><script src="assets/vendor/TransformControls.js"></script><script src="assets/vendor/GLTFExporter.js"></script><script src="assets/plan.js"></script><script src="assets/kernel.js"></script><script src="assets/structure.js"></script><script src="assets/gate.js"></script><script src="assets/app.js"></script>
+</body></html>

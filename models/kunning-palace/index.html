@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>坤宁宫 · 营造解构</title><link rel="icon" href="data:,"><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header><a class="brand" href="#" aria-label="坤宁宫"><span class="seal">木</span><div>营造解构 <small>THE ANATOMY OF TIMBER</small></div></a><div class="top-meta">北京 · 故宫 <span>内廷 / 后三宫</span></div><button id="about" class="quiet">模型说明</button></header>
+<main>
+<section id="stage" aria-label="坤宁宫交互三维视图">
+  <div class="hero"><h1>坤宁宫<span>故宫 · 后三宫</span></h1><p>九间连廊，重檐庑殿；揭开屋面，走进宫内。</p></div>
+  <div id="loading"><span class="loading-ring"></span><strong>正在搭建木构与瓦作</strong><small>每一件，都可以拆开看。</small></div>
+  <div id="canvas-wrap"></div>
+  <div class="level-nav" aria-label="构造分组"><span>分组</span><div id="level-buttons"></div></div>
+  <div class="view-tools"><button data-camera="hero" title="恢复完整视角"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3 21 10M5 9v12h14V9M10 21v-7h4v7"/></svg><span>全景</span></button><button data-camera="front" title="正面观察"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM12 4v16M4 12h16"/></svg><span>正面</span></button><button data-camera="top" title="观察上下檐与柱网"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 12 3 21 12 12 21zM8 12h8M12 8v8"/></svg><span>俯视</span></button><button data-camera="detail" title="近看斗栱"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15 21 21M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></svg><span>斗栱</span></button><button id="auto-rotate" title="自动旋转"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6v6h-6M19 12a8 8 0 1 0-2 6"/></svg><span>环绕</span></button></div>
+  <div class="stage-caption"><i></i><span id="view-caption">面阔连廊九间 · 东次间开门</span></div>
+  <div class="compass"><span>建筑正面 · 南</span><small>米制 / Y 向上</small></div>
+  <div id="hover-name"></div>
+  <div class="bottom-controls">
+    <div class="explode-head"><div><strong>拆开，理解结构</strong></div><button id="reset-all">全部复位</button></div>
+    <div class="slider-row"><label for="explode">构造展开</label><input id="explode" type="range" min="0" max="100" value="0"><output id="explode-value">0%</output></div>
+    <div class="slider-row"><label for="spread">构件散开</label><input id="spread" type="range" min="0" max="100" value="0"><output id="spread-value">0%</output></div>
+    <div class="mouse-help"><span>拖动 旋转</span><span>滚轮 缩放</span><span>右键 平移</span><span>点选构件后拖动彩色轴</span></div>
+  </div>
+</section>
+<aside>
+  <div class="panel-heading"><div><h2>走进坤宁宫</h2></div><span class="live-dot">3D</span></div>
+  <div class="mode-grid" role="group" aria-label="观察模式"><button data-mode="whole" class="active"><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 12 4 21 9 12 14zM3 9v9l9 5 9-5V9M12 14v9"/></svg></b>完整建筑</button><button data-mode="structure"><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M19 4v16M3 8h18M3 17h18M12 8v9"/></svg></b>木构骨架</button><button data-mode="section"><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 20 20 4"/></svg></b>剖面观察</button><button data-mode="exploded"><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></b>构造拆解</button></div>
+  <button id="roof-detail" class="roof-detail" title="逐层拆开屋面，再点选任一板件或瓦件"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg> 屋面逐件拆解 <span>椽 · 望板 · 灰背 · 板瓦 · 筒瓦</span></button>
+  <div class="interior-actions"><button data-camera="front">南立面</button><button data-camera="rear">北立面</button></div><div class="interior-cameras"><button data-camera="side">侧面</button><button data-camera="caisson">宫内仰视</button></div>
+  <div class="interior-actions"><button data-camera="interior">揭顶看内装</button></div><div class="interior-cameras"><button data-camera="wedding">东暖阁</button><button data-camera="ritual">西侧祭祀</button></div>
+  <div class="stats"><div><strong>重檐庑殿</strong><span>黄琉璃瓦 · 连廊九间</span></div><div><strong id="part-count">—</strong><span>独立可动构件</span></div></div>
+  <div class="section-title"><h3>构件图层</h3><button id="show-all" class="text-button">显示全部</button></div>
+  <div id="layers"></div>
+  <section id="selection" class="selection"><h3 id="selected-name">点选任意构件</h3><p id="selected-description">选中柱、梁、斗栱或瓦片，沿彩色坐标轴拖动，就能把它从建筑中取出。</p><div id="selected-controls" hidden><div class="part-meta" id="selected-meta"></div><div class="tool-toggle"><button id="move-tool" class="active">移动 W</button><button id="rotate-tool">旋转 R</button></div><div class="xyz"><label>X<input id="offset-x" type="number" step=".1" value="0" aria-label="X方向移动米数"></label><label>Y<input id="offset-y" type="number" step=".1" value="0" aria-label="Y方向移动米数"></label><label>Z<input id="offset-z" type="number" step=".1" value="0" aria-label="Z方向移动米数"></label></div><div class="selection-actions"><button id="focus-part">聚焦</button><button id="hide-part">隐藏</button><button id="reset-part">复位</button></div></div></section>
+  <details id="catalog"><summary>查找构件 <span id="catalog-total"></span></summary><input id="search" type="search" placeholder="搜索名称，如：木柱、铺作、瓦件"><div id="search-results"></div><small id="search-note"></small></details>
+  <div class="render-options"><label>观察材质<select id="material-mode"><option value="natural">自然材质</option><option value="categories">构件分类色</option><option value="clay">白模</option><option value="wire">线框</option></select></label><label>光照<select id="lighting"><option value="studio">柔和日光</option><option value="interior">室内补光</option><option value="raking">侧光检视</option><option value="flat">无阴影检视</option></select></label></div>
+  <div class="export-row"><button id="export-png">保存视图 ↓</button><button id="export-glb">导出模型 ↓</button></div><button id="save-layout" class="text-button save-layout">保存拆解布局</button><button id="load-layout" class="text-button save-layout">载入布局</button><input type="file" id="layout-file" accept=".json" hidden>
+  <p class="model-note">结构解释性模型 · 细部为参数化近似<br>支持离线使用，构件位置可随时复位。</p>
+</aside>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="about-dialog"><button id="close-dialog" aria-label="关闭">×</button><h2>故宫坤宁宫 · 营造解构</h2>
+<p>模型表达坤宁宫清代改建后留存的形制：坐北朝南、面阔连廊九间、黄琉璃瓦重檐庑殿顶，东次间开双扇板门，设直棂吊搭窗。东暖阁与西部祭祀空间分别建模。</p>
+<p id="evidence-note">公开资料形制与照片依据的解释性模型。模型尺寸为推定，不作为测绘、修缮或施工依据。</p>
+<h3>操作</h3><p>拖动旋转视角，滚轮缩放，右键平移。点选构件后拖动彩色轴；W / R 切换移动和旋转，F 聚焦，Esc 取消，Delete 隐藏。X / Y / Z 输入相对装配位置的位移（米）。左侧分组是构造系统，并非建筑楼层。</p>
+<p>“构造展开”按椽、望板、灰背、瓦作分层；“构件散开”拉开同层邻件。灰背分区用于观察，不代表历史施工中的可拆块。数字拆解未建立真实榫卯、碰撞或结构稳定性约束。</p>
+<h3>保存与导出</h3><p>拆解布局保存为 JSON，载入时核对模型版本和构件身份。GLB 始终导出完整原始装配，保留独立构件与身份信息；当前隐藏、编辑和展开不改变导出模型。“保存视图”导出当前画面。坐标米制，+Z 为南，+X 为东，+Y 向上。</p>
+<h3>资料与范围</h3><p>主要形制依据<a href="https://www.dpm.org.cn/explore/building/236487.html" target="_blank" rel="noopener">故宫博物院建筑介绍</a>。建筑证据、采用值、推定范围和检查报告见交付目录。模型用于结构教学与展示，不等同于原物扫描或逐件测绘。</p></dialog>
+<script src="assets/vendor/three.min.js"></script><script src="assets/vendor/OrbitControls.js"></script><script src="assets/vendor/TransformControls.js"></script><script src="assets/vendor/GLTFExporter.js"></script><script src="assets/plan.js"></script><script src="assets/kernel.js"></script><script src="assets/structure.js"></script><script src="assets/roofs.js"></script><script src="assets/app.js"></script>
+</body></html>

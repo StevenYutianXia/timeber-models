@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- impeccable-disable cream-palette: This portable viewer preserves the existing project model-workbench palette; the task is an architectural model, not a visual rebrand. -->
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>天一阁 · 营造解构</title><link rel="icon" href="data:,"><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header><a class="brand" href="#" aria-label="天一阁"><span class="seal">书</span><div>营造解构 <small>THE ANATOMY OF TIMBER</small></div></a><div class="top-meta">浙江 · 宁波 <span>天一阁 / 宝书楼</span></div><button id="about" class="quiet">模型说明</button></header>
+<main>
+<section id="stage" aria-label="天一阁交互三维视图">
+  <div class="hero"><h1>天一阁<span>宁波 · 宝书楼</span></h1><p>楼上通间藏书，楼下分室；逐件看懂江南书楼。</p></div>
+  <div id="loading"><span class="loading-ring"></span><strong>正在搭建木构与瓦作</strong><small>每一件，都可以拆开看。</small></div>
+  <div id="canvas-wrap"></div>
+  <div class="level-nav" aria-label="构造分组"><span>分组</span><div id="level-buttons"></div></div>
+  <div class="view-tools"><button data-camera="hero" title="恢复完整视角"><span>全景</span></button><button data-camera="front" title="正面观察"><span>正面</span></button><button data-camera="top" title="观察屋面与六间格局"><span>俯视</span></button><button data-camera="detail" title="近看檐下木构"><span>檐下</span></button><button id="auto-rotate" title="自动旋转"><span>环绕</span></button></div>
+  <div class="stage-caption"><i></i><span id="view-caption">二层藏书楼 · 六间格局 · 灰瓦硬山</span></div>
+  <div class="compass"><span>建筑正面 · 南</span><small>米制 / Y 向上</small></div>
+  <div id="hover-name"></div>
+  <div class="bottom-controls">
+    <div class="explode-head"><div><strong>拆开，理解结构</strong></div><button id="reset-all">全部复位</button></div>
+    <div class="slider-row"><label for="explode">构造展开</label><input id="explode" type="range" min="0" max="100" value="0"><output id="explode-value">0%</output></div>
+    <div class="slider-row"><label for="spread">构件散开</label><input id="spread" type="range" min="0" max="100" value="0"><output id="spread-value">0%</output></div>
+    <div class="mouse-help"><span>拖动 旋转</span><span>滚轮 缩放</span><span>右键 平移</span><span>点选构件后拖动彩色轴</span></div>
+  </div>
+</section>
+<aside>
+  <div class="panel-heading"><div><h2>走进天一阁</h2></div><span class="live-dot">3D</span></div>
+  <div class="mode-grid" role="group" aria-label="观察模式"><button data-mode="whole" class="active">完整建筑</button><button data-mode="structure">木构骨架</button><button data-mode="section">剖面观察</button><button data-mode="exploded">构造拆解</button></div>
+  <button id="cabinet-detail" class="roof-detail">拆看书橱 <span>移开柜门 · 查看层板与书函</span></button><button id="roof-detail" class="roof-detail" title="逐层拆开屋面，再点选任一板件或瓦件">屋面逐件拆解 <span>椽 · 望板 · 灰背 · 板瓦 · 筒瓦</span></button>
+  <div class="interior-actions"><button data-camera="interior">楼上藏书</button><button data-camera="rear">北面</button></div><div class="interior-cameras"><button data-camera="side">侧面</button><button data-camera="inner-plaque" class="small-view">宝書樓内匾</button><button data-camera="outer-plaque" class="small-view">天一閣外匾</button><button data-camera="caisson">西侧楼梯</button></div>
+  <div class="stats"><div><strong>六间 · 二层</strong><span>灰瓦硬山 · 木构藏书楼</span></div><div><strong id="part-count">—</strong><span>独立可动构件</span></div></div>
+  <div class="section-title"><h3>构件图层</h3><button id="show-all" class="text-button">显示全部</button></div>
+  <div id="layers"></div>
+  <section id="selection" class="selection"><h3 id="selected-name">点选任意构件</h3><p id="selected-description">选中柱、梁、书柜或瓦片，沿彩色坐标轴拖动，就能把它从建筑中取出。</p><div id="selected-controls" hidden><div class="part-meta" id="selected-meta"></div><div class="tool-toggle"><button id="move-tool" class="active">移动 W</button><button id="rotate-tool">旋转 R</button></div><div class="xyz"><label>X<input id="offset-x" type="number" step=".1" value="0" aria-label="X方向移动米数"></label><label>Y<input id="offset-y" type="number" step=".1" value="0" aria-label="Y方向移动米数"></label><label>Z<input id="offset-z" type="number" step=".1" value="0" aria-label="Z方向移动米数"></label></div><div class="selection-actions"><button id="focus-part">聚焦</button><button id="hide-part">隐藏</button><button id="reset-part">复位</button></div></div></section>
+  <details id="catalog"><summary>查找构件 <span id="catalog-total"></span></summary><input id="search" aria-label="查找构件" type="search" placeholder="搜索名称，如：柱、书柜、瓦"><div id="search-results"></div><small id="search-note"></small></details>
+  <div class="render-options"><label>观察材质<select id="material-mode"><option value="natural">自然材质</option><option value="categories">构件分类色</option><option value="clay">白模</option><option value="wire">线框</option></select></label><label>光照<select id="lighting"><option value="studio">柔和日光</option><option value="interior">室内补光</option><option value="raking">侧光检视</option><option value="flat">无阴影检视</option></select></label></div>
+  <div class="export-row"><button id="export-png">保存视图</button><button id="export-glb">导出模型</button></div><button id="save-layout" class="text-button save-layout">保存拆解布局</button><button id="load-layout" class="text-button save-layout">载入布局</button><input type="file" id="layout-file" accept=".json" hidden>
+  <p class="model-note">文献与图像支持的解释性模型 · 细部含推定<br>支持离线使用，构件位置可随时复位。</p>
+</aside>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="about-dialog"><button id="close-dialog" aria-label="关闭">×</button><h2>天一阁宝书楼 · 营造解构</h2>
+<p>本模型表现宁波天一阁的核心藏书楼——宝书楼：坐北朝南，上下二层、六间格局，灰瓦硬山。建模范围为书楼主体及必要的室内构造，不包括博物馆全部园林。</p>
+<p id="evidence-note">依据公开文献与建筑图像制作的解释性模型。整体尺寸采用文献转述，柱网细分、隐蔽梁架、楼梯和书柜细部为建模推定。</p>
+<h3>操作</h3><p>拖动旋转视角，滚轮缩放，右键平移。点选构件后拖动彩色轴；W / R 切换移动和旋转，F 聚焦，Esc 取消，Delete 隐藏。X / Y / Z 输入相对装配位置的位移（米）。左侧分组是构造系统。</p>
+<p>“构造展开”逐层揭开椽、望板、灰背与瓦作；“构件散开”拉开同层邻件。灰背分区用于数字观察，不代表历史施工中的独立块。数字拆解没有施加真实榫卯、碰撞或受力约束。</p>
+<h3>保存与导出</h3><p>拆解布局保存为 JSON，载入时核对模型版本与构件身份。GLB 始终导出完整原始装配，保留各构件的独立节点与依据信息；当前展开、显隐和编辑不影响完整模型。“保存视图”导出当前画面。坐标采用米制：+Z 为南，+X 为东，+Y 向上。</p>
+<h3>资料与范围</h3><p>建筑身份、形制与尺寸依据及来源链接见本目录 README.md。当前模型的材料为程序化材质；未用系统字体冒充实物匾额书法，精细匾字与纹饰以模型资料说明为准。书柜与装订书册用于解释藏书空间，不是现存馆藏逐件复刻。本模型用于学习与展示，不等同于原物扫描、测绘或修缮依据。</p><p>内匾与龙橱纹饰据 <a href="https://commons.wikimedia.org/wiki/File:宝书楼.jpg" target="_blank" rel="noopener">Shizhao 的实拍</a>描摹；外匾据 <a href="https://commons.wikimedia.org/wiki/File:Ningbo_Tianyige_2013.07.28_09-19-22.jpg" target="_blank" rel="noopener">Zhangzhugang 的实拍</a>描摹。相关图像与衍生字形、纹饰采用 <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>。经过裁切、透视校正及轮廓提取；挤出厚度为观察采用值。细小题款、龙纹被遮挡处未补画。</p><ul id="source-list"></ul></dialog>
+<script src="assets/vendor/three.min.js"></script><script src="assets/vendor/OrbitControls.js"></script><script src="assets/vendor/TransformControls.js"></script><script src="assets/vendor/GLTFExporter.js"></script><script src="assets/plan.js"></script><script src="assets/kernel.js"></script><script src="assets/structure.js"></script><script src="assets/plaque-data.js"></script><script src="assets/dragon-data.js"></script><script src="assets/details.js"></script><script src="assets/roofs.js"></script><script src="assets/app.js"></script>
+</body></html>

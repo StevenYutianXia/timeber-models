@@ -1,0 +1,5 @@
+/build/
+/models/
+/qa/
+/tools/model-data.json
+__pycache__/

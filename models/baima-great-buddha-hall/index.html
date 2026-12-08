@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>白马寺大雄殿 · 营造解构</title><link rel="icon" href="data:,"><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header><a class="brand" href="#" aria-label="白马寺大雄殿"><span class="seal">木</span><div>营造解构 <small>THE ANATOMY OF TIMBER</small></div></a><div class="top-meta">河南 · 洛阳 <span>五间悬山 / 三世佛</span></div><button id="about" class="quiet">模型说明 ↗</button></header>
+<main>
+<section id="stage" aria-label="白马寺大雄殿交互三维视图">
+  <div class="hero"><h1>白马寺大雄殿<span>洛阳 · 中国佛教祖庭</span></h1><p>揭开悬山灰瓦，走入金色佛龛。</p></div>
+  <div id="loading"><span class="loading-ring"></span><strong>正在搭建木构与瓦作</strong><small>每一件，都可以拆开看。</small></div>
+  <div id="canvas-wrap"></div>
+  <div class="level-nav" aria-label="构造分组"><span>分组</span><div id="level-buttons"></div></div>
+  <div class="view-tools"><button data-camera="hero" title="恢复完整视角">⌂<span>全景</span></button><button data-camera="front" title="正面观察">⊞<span>正面</span></button><button data-camera="top" title="观察殿堂柱网">⊙<span>俯视</span></button><button data-camera="detail" title="近看斗栱">⌕<span>斗栱</span></button><button data-camera="plaque" title="检查匾额显示"><span>匾额</span></button><button id="auto-rotate" title="自动旋转">↻<span>环绕</span></button></div>
+  <div class="stage-caption"><i></i><span id="view-caption">五间悬山 · 三世佛与十八罗汉</span></div>
+  <div class="compass"><span>正面 · 南</span><small>米制 / Y 向上</small></div>
+  <div id="hover-name"></div>
+  <div class="bottom-controls">
+    <div class="explode-head"><div><strong>拆开，理解结构</strong></div><button id="reset-all">全部复位 ↺</button></div>
+    <div class="slider-row"><label for="explode">构造展开</label><input id="explode" type="range" min="0" max="100" value="0"><output id="explode-value">0%</output></div>
+    <div class="slider-row"><label for="spread">构件散开</label><input id="spread" type="range" min="0" max="100" value="0"><output id="spread-value">0%</output></div>
+    <div class="mouse-help"><span>拖动 旋转</span><span>滚轮 缩放</span><span>右键 平移</span><span>点选构件后拖动彩色轴</span></div>
+  </div>
+</section>
+<aside>
+  <div class="panel-heading"><div><h2>观察大殿</h2></div><span class="live-dot">3D</span></div>
+  <div class="mode-grid" role="group" aria-label="观察模式"><button data-mode="whole" class="active"><b>◈</b>完整建筑</button><button data-mode="structure"><b>⌘</b>木构骨架</button><button data-mode="section"><b>◩</b>剖面观察</button><button data-mode="exploded"><b>▱</b>构造拆解</button></div>
+  <button id="roof-detail" class="roof-detail" title="逐层拆开屋面，再点选任一板件或瓦件">▱ 屋面逐件拆解 <span>椽 · 望板 · 灰背 · 板瓦 · 筒瓦</span></button>
+  <div class="interior-actions"><button id="interior-detail">走入殿内</button><button id="interior-explode">室内细拆</button></div><div class="interior-cameras"><button data-camera="altar">正向观察</button><button data-camera="guardians">侧向观察</button><button data-camera="caisson">梁架仰视</button></div>
+  <div class="interior-actions"><button data-camera="sculpture">造像近看</button><button data-camera="guardian">伴像近看</button></div><div class="interior-actions"><button id="sculpture-only">造像独看</button><button id="sculpture-explode">造像细拆</button></div>
+  <div class="stats"><div><strong>5<small> 间面阔</small></strong><span>单檐悬山殿堂</span></div><div><strong id="part-count">—</strong><span>独立可动构件</span></div></div>
+  <div class="section-title"><h3>构件图层</h3><button id="show-all" class="text-button">显示全部</button></div>
+  <div id="layers"></div>
+  <section id="selection" class="selection"><h3 id="selected-name">点选任意构件</h3><p id="selected-description">选中柱、梁、斗栱或瓦片，沿彩色坐标轴拖动，就能把它从建筑中取出。</p><div id="selected-controls" hidden><div class="part-meta" id="selected-meta"></div><div class="tool-toggle"><button id="move-tool" class="active">移动 W</button><button id="rotate-tool">旋转 R</button></div><div class="xyz"><label>X<input id="offset-x" type="number" step=".1" value="0" aria-label="X方向移动米数"></label><label>Y<input id="offset-y" type="number" step=".1" value="0" aria-label="Y方向移动米数"></label><label>Z<input id="offset-z" type="number" step=".1" value="0" aria-label="Z方向移动米数"></label></div><div class="selection-actions"><button id="focus-part">聚焦</button><button id="hide-part">隐藏</button><button id="reset-part">复位</button></div></div></section>
+  <details id="catalog"><summary>查找构件 <span id="catalog-total"></span></summary><input id="search" type="search" placeholder="搜索名称，如：木柱、铺作、佛坛"><div id="search-results"></div><small id="search-note"></small></details>
+  <div class="render-options"><label>观察材质<select id="material-mode"><option value="natural">自然材质</option><option value="categories">构件分类色</option><option value="clay">白模</option><option value="wire">线框</option></select></label><label>光照<select id="lighting"><option value="studio">柔和日光</option><option value="interior">室内补光</option><option value="raking">侧光检视</option><option value="flat">无阴影检视</option></select></label></div>
+  <div class="export-row"><button id="export-png">保存视图 ↓</button><button id="export-glb">导出模型 ↓</button></div><button id="save-layout" class="text-button save-layout">保存拆解布局</button><button id="load-layout" class="text-button save-layout">载入布局</button><input type="file" id="layout-file" accept=".json" hidden>
+  <p class="model-note">结构解释性模型 · 细部为参数化近似<br>支持离线使用，构件位置可随时复位。</p>
+</aside>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="about-dialog"><button id="close-dialog" aria-label="关闭">×</button><h2>白马寺大雄殿</h2>
+<p>洛阳白马寺中轴线上第三重大殿。依公开文献和实景建立五间悬山屋顶、六边形月台、木构梁架、双层佛龛、三世佛、二天将及十八罗汉。</p><p>文献所述22.8×14.2米的测量端点未明确，模型用作总体比例基准；分间、标高、隐蔽节点和造像细貌是建模推定。进深间数有三间与四间两种记载，本版采用四间分区。参照资料包含2025年外观照片与较早内景影像，不能证明2026年每一处修缮现状。这是可拆解研究展示模型，不是测绘或扫描成果。</p><h3>操作</h3><p>拖动旋转，滚轮缩放，右键平移。点击构件可沿彩色轴移动，W / R 切换移动和旋转，F 聚焦，Esc 取消选择。两条滑杆分别控制构造分层和同层散开。位移按米输入；保存布局可在同版本中回读。</p>
+<h3>四项检查</h3><p>“匾额”切换正面近景；“走入殿内”查看内部构造与陈设；“木构骨架”检查支承与接缝；“自然材质”使用中性日光查看灰瓦、赭红木构、褪色青绿彩画与旧金色。接口测量覆盖及剩余近似见 qa/验收报告.md。</p>
+<h3>导出</h3><p>导出模型保留当前显隐和拆解姿态。需要完整建筑时先点“全部复位”。GLB保留独立构件、材质和来源说明；剖面只是观察裁切。+Z为南、+X为东、Y向上。</p>
+<p>匾面嵌入Yumeto于2025年5月29日拍摄的照片透视校正图（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:20250529_Baima_Si_(160719).jpg" target="_blank" rel="noopener">作品页</a>），保留右起“大雄殿”实拍笔形，不依赖系统字库。匾框与字面分别可拆；正脊“正法久住”字块也保留实拍笔形。字面及纹理衍生部分按同一许可分享，不将字形冒称逐字测绘浮雕。几何尺寸与雕塑形态不作为修缮、加工或结构安全依据。</p></dialog>
+<script src="assets/vendor/three.min.js"></script><script src="assets/vendor/OrbitControls.js"></script><script src="assets/vendor/TransformControls.js"></script><script src="assets/vendor/GLTFExporter.js"></script><script src="assets/plan.js"></script><script src="assets/kernel.js"></script><script src="assets/structure.js"></script><script src="assets/roofs.js"></script><script src="assets/interior.js"></script><script src="assets/sculpture-kernel.js"></script><script src="assets/sculptures.js"></script><script src="assets/plaque-data.js"></script><script src="assets/plaques.js"></script><script src="assets/app.js"></script>
+</body></html>
